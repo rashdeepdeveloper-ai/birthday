@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Surprise for Gurmeet Kaur ✨</title>
+    <!-- Confetti JS -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #ff3377;
+        --secondary: #ff758c;
+        --accent: #ffbe0b;
+        --dark: #3a1523;
+        --bg: #fff0f5;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, #ffe3ec, #ffb6c1, #ff9ebb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 16px;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Floating background shapes */
+      .floating-shape {
+        position: fixed;
+        font-size: 2.2rem;
+        opacity: 0.35;
+        animation: floatUp 8s infinite ease-in-out;
+        z-index: 1;
+        pointer-events: none;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(105vh) rotate(0deg);
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-20vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Main Container */
+      .card {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 530px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 32px 24px;
+        box-shadow: 0 18px 45px rgba(255, 51, 119, 0.22);
+        border: 2px solid rgba(255, 255, 255, 0.9);
+        text-align: center;
+      }
+
+      .step {
+        display: none;
+        animation: zoomIn 0.35s ease-out forwards;
+      }
+      .step.active {
+        display: block;
+      }
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Step indicator dots */
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+      .dot {
+        width: 22px;
+        height: 6px;
+        background: #ffd0dc;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+      .dot.active {
+        background: var(--primary);
+        width: 38px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+      h2 {
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin-bottom: 12px;
+      }
+      p {
+        font-size: 0.94rem;
+        color: #633b48;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      /* Buttons */
+      .btn {
+        background: linear-gradient(45deg, #ff3377, #ff758c);
+        color: #fff;
+        border: none;
+        padding: 13px 30px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(255, 51, 119, 0.3);
+        transition: all 0.2s ease;
+        display: inline-block;
+      }
+      .btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(255, 51, 119, 0.45);
+      }
+      .btn:disabled {
+        background: #d4a5b3;
+        box-shadow: none;
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
+      /* Time Picker Box */
+      .time-picker-box {
+        background: #fff5f8;
+        border: 2px dashed #ff9ebb;
+        padding: 20px;
+        border-radius: 16px;
+        margin: 15px 0 22px 0;
+      }
+      .time-picker-box label {
+        display: block;
+        font-size: 0.92rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--dark);
+      }
+      .time-input {
+        font-size: 1.25rem;
+        padding: 10px 18px;
+        border-radius: 12px;
+        border: 2px solid #ff758c;
+        outline: none;
+        color: var(--primary);
+        font-weight: 700;
+        background: #fff;
+        cursor: pointer;
+      }
+
+      /* Countdown Grid */
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 20px 0;
+      }
+      .time-card {
+        background: #fff;
+        border: 1px solid #ffccd7;
+        padding: 12px 4px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.03);
+      }
+      .time-card .val {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+      .time-card .lbl {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #885061;
+      }
+
+      /* Photo Wall */
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .polaroid {
+        background: white;
+        padding: 8px 8px 14px 8px;
+        border-radius: 8px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        transform: rotate(var(--deg));
+        transition: 0.3s;
+      }
+      .polaroid:hover {
+        transform: scale(1.05) rotate(0deg);
+        z-index: 5;
+      }
+      .polaroid img {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .polaroid span {
+        font-family: "Caveat", cursive;
+        font-size: 1.15rem;
+        color: #4a1d2c;
+        display: block;
+        margin-top: 6px;
+      }
+
+      /* Quiz Option Buttons */
+      .quiz-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .quiz-btn {
+        background: #fff;
+        border: 2px solid #ffccd7;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 0.93rem;
+        font-weight: 600;
+        color: #552735;
+        cursor: pointer;
+        text-align: left;
+        transition: all 0.2s ease;
+      }
+      .quiz-btn:hover,
+      .quiz-btn.selected {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+      }
+
+      /* Final Wishes Box */
+      .final-box {
+        background: #fff5f8;
+        border-left: 4px solid var(--primary);
+        border-radius: 12px;
+        padding: 16px;
+        text-align: left;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin: 18px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating Background Elements -->
+    <div class="floating-shape" style="left: 8%">🌸</div>
+    <div class="floating-shape" style="left: 28%; animation-delay: 2s">💖</div>
+    <div class="floating-shape" style="left: 68%; animation-delay: 1.5s">
+      ✨
+    </div>
+    <div class="floating-shape" style="left: 86%; animation-delay: 3s">🎈</div>
+
+    <div class="card">
+      <div class="dots">
+        <div class="dot active" id="d1"></div>
+        <div class="dot" id="d2"></div>
+        <div class="dot" id="d3"></div>
+        <div class="dot" id="d4"></div>
+        <div class="dot" id="d5"></div>
+      </div>
+
+      <!-- STEP 1: Strict Birth Time Selection -->
+      <div class="step active" id="step1">
+        <span style="font-size: 3rem">👸</span>
+        <h1>Hello Gurmeet Kaur!</h1>
+        <p>
+          Aapka special birthday <strong>21st August 2026</strong> ko hai! Aage
+          badhne ke liye pehle apna time select kijiye:
+        </p>
+
+        <div class="time-picker-box">
+          <label for="birthTime">⏰ Aapka janam kis time hua tha?</label>
+          <input
+            type="time"
+            id="birthTime"
+            class="time-input"
+            onchange="checkTimeValidation()"
+          />
+          <p
+            id="timeError"
+            style="
+              color: #ff3377;
+              font-size: 0.8rem;
+              margin-top: 8px;
+              margin-bottom: 0;
+            "
+          >
+            ⚠️ Pehle birth time choose kijiye
+          </p>
+        </div>
+
+        <button
+          class="btn"
+          id="step1Btn"
+          disabled
+          onclick="saveTimeAndProceed()"
+        >
+          Janiye Kitni Der Bachi Hai ➜
+        </button>
+      </div>
+
+      <!-- STEP 2: Live Countdown -->
+      <div class="step" id="step2">
+        <span style="font-size: 2.4rem">⏳</span>
+        <h2>Bas Itna Sa Intezaar Bacha Hai!</h2>
+        <p>Aapke selected birth time ke hisaab se live countdown:</p>
+
+        <div class="countdown-grid" id="countdownBoxes">
+          <div class="time-card">
+            <div class="val" id="days">00</div>
+            <div class="lbl">Days</div>
+          </div>
+          <div class="time-card">
+            <div class="val" id="hours">00</div>
+            <div class="lbl">Hours</div>
+          </div>
+          <div class="time-card">
+            <div class="val" id="mins">00</div>
+            <div class="lbl">Mins</div>
+          </div>
+          <div class="time-card">
+            <div class="val" id="secs">00</div>
+            <div class="lbl">Secs</div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: #774353">
+          Ab start karte hain aapke liye 10 mazedaar sawalon ka quiz! 🎯
+        </p>
+        <button class="btn" onclick="goToStep(3)">
+          Start 10 Fun Questions ➜
+        </button>
+      </div>
+
+      <!-- STEP 3: 10 Fun & Amazing Questions -->
+      <div class="step" id="step3">
+        <h2>Gurmeet Special Quiz 🧠✨</h2>
+        <p id="quizProgress" style="font-weight: 700; color: var(--primary)">
+          Sawal 1 of 10
+        </p>
+
+        <div id="quizContainer">
+          <div
+            style="
+              font-weight: 700;
+              font-size: 1.05rem;
+              margin-bottom: 16px;
+              color: var(--dark);
+            "
+            id="quizQuestion"
+          >
+            <!-- Populated by JS -->
+          </div>
+          <div class="quiz-options" id="quizAnswers">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <button
+          class="btn"
+          id="nextQBtn"
+          style="display: none"
+          onclick="nextQuestion()"
+        >
+          Agla Sawal ➜
+        </button>
+      </div>
+
+      <!-- STEP 4: Memories Wall -->
+      <div class="step" id="step4">
+        <h2>Gurmeet's Vibe Wall 📸</h2>
+        <p>Aapki endless beauty aur killer smile ke naam kuch snaps!</p>
+
+        <div class="gallery">
+          <div class="polaroid" style="--deg: -3deg">
+            <img
+              src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80"
+              alt="Memory 1"
+            />
+            <span>Queen Energy 👑</span>
+          </div>
+          <div class="polaroid" style="--deg: 3deg">
+            <img
+              src="https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400&q=80"
+              alt="Memory 2"
+            />
+            <span>Party Mood 🎈</span>
+          </div>
+          <div class="polaroid" style="--deg: 2deg">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80"
+              alt="Memory 3"
+            />
+            <span>Million $ Smile 🌸</span>
+          </div>
+          <div class="polaroid" style="--deg: -4deg">
+            <img
+              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&q=80"
+              alt="Memory 4"
+            />
+            <span>Bright Future 💫</span>
+          </div>
+        </div>
+
+        <button class="btn" onclick="goToStep(5)">
+          Birthday Wishes Unlock Karein 🎂
+        </button>
+      </div>
+
+      <!-- STEP 5: Final Celebration & Wishes -->
+      <div class="step" id="step5">
+        <div
+          style="font-size: 3.5rem; animation: floatUp 3s infinite alternate"
+        >
+          🎂
+        </div>
+        <h1>Happy Birthday, Gurmeet Kaur!</h1>
+        <p style="color: var(--primary); font-weight: 700">21 August 2026 ✨</p>
+
+        <div class="final-box">
+          <strong>Dearest Gurmeet,</strong><br />
+          Aapko janamdin ki bohot bohot shubhkaamnayein! Rab kare aapka yeh saal
+          khushiyan, achi health aur behisaab kamiyabi lekar aaye. Aapki saari
+          wishes jaldi poori ho aur aap hamesha aise hi chamakti rahein! 💖🌸
+        </div>
+
+        <button class="btn" onclick="firePartyPopper()">
+          Confetti Blast Phir Se! 🎊
+        </button>
+      </div>
+    </div>
+
+    <script>
+      let selectedTime = null;
+      let countdownInterval = null;
+
+      // --- STEP 1 VALIDATION ---
+      function checkTimeValidation() {
+        const timeVal = document.getElementById("birthTime").value;
+        const btn = document.getElementById("step1Btn");
+        const err = document.getElementById("timeError");
+
+        if (timeVal && timeVal.trim() !== "") {
+          selectedTime = timeVal;
+          btn.disabled = false;
+          err.style.display = "none";
+        } else {
+          btn.disabled = true;
+          err.style.display = "block";
+        }
+      }
+
+      // --- NAVIGATION ---
+      function goToStep(step) {
+        document
+          .querySelectorAll(".step")
+          .forEach((el) => el.classList.remove("active"));
+        document
+          .querySelectorAll(".dot")
+          .forEach((el) => el.classList.remove("active"));
+
+        document.getElementById(`step${step}`).classList.add("active");
+        document.getElementById(`d${step}`).classList.add("active");
+
+        if (step === 3) {
+          renderQuiz();
+        } else if (step === 5) {
+          firePartyPopper();
+        }
+      }
+
+      // --- START COUNTDOWN ---
+      function saveTimeAndProceed() {
+        if (!selectedTime) return;
+        startCountdown();
+        goToStep(2);
+      }
+
+      function startCountdown() {
+        if (countdownInterval) clearInterval(countdownInterval);
+
+        const [hours, minutes] = selectedTime.split(":");
+        // Target: 21 August 2026 at user's birth time
+        const target = new Date(
+          2026,
+          7,
+          21,
+          parseInt(hours),
+          parseInt(minutes),
+          0,
+        ).getTime();
+
+        function update() {
+          const now = new Date().getTime();
+          const diff = target - now;
+
+          if (diff <= 0) {
+            document.getElementById("countdownBoxes").innerHTML =
+              "<div style='grid-column: span 4; font-weight: 700; color: var(--primary); font-size: 1.2rem;'>🎉 Hurray! Birthday Celebration Shuru! 🎉</div>";
+            return;
+          }
+
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor(
+            (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const m = Math.floor((diff % (1000 * 60)) / (1000 * 60));
+          const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+          document.getElementById("days").innerText = String(d).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("hours").innerText = String(h).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("mins").innerText = String(m).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("secs").innerText = String(s).padStart(
+            2,
+            "0",
+          );
+        }
+
+        update();
+        countdownInterval = setInterval(update, 1000);
+      }
+
+      // --- 10 QUIZ QUESTIONS ---
+      const quizList = [
+        {
+          q: "1. Birthday ke din subah uthte hi pehla thought kya hoga?",
+          opts: [
+            "Aaj to main queen hoon 👑",
+            "Pehle phone check karoon kisne wish kiya 📱",
+            "Cake kahan hai? 🎂",
+            "Sabke messages ke reply dene hain 💖",
+          ],
+        },
+        {
+          q: "2. Aap apna pura din kis ke sath bitana chahenge?",
+          opts: [
+            "Kamalpreet",
+            "Taranpreet",
+            "Kisi or best friend ke sath",
+            "Family ke sath",
+          ],
+        },
+        {
+          q: "3. Birthday cake ka sabse bada slice kisko milna chahiye?",
+          opts: [
+            "Sirf aur sirf mujhe 🍰",
+            "Jo sabse best gift layega 🎁",
+            "Kamalpreet ko 💕",
+            "Sab me equal batega 🌸",
+          ],
+        },
+        {
+          q: "4. Is birthday pe aap kya wish mangenge?",
+          opts: [
+            "Bhen ki sadi jaldi ho",
+            "Aapki sadi jaldi ho",
+            "Baby jaldi ho",
+            "Ya ye sab jaldi ho",
+          ],
+        },
+        {
+          q: "5. Ready hone me Gurmeet ko kitna time lagta hai?",
+          opts: [
+            "Bas 5 minute (jo 1 ghanta bante hain) ⏰",
+            "Full perfection chahiye, time matter nahi karta 💄",
+            "Natural beauty hoon, 2 minute kafi hain ✨",
+            "Depend karta hai photo session kaisa hoga 📸",
+          ],
+        },
+        {
+          q: "6. Kiski shadi ka sabse jyada shonk hai?",
+          opts: [
+            "Rashdeep & Taranpreet ki",
+            "Bhen Ki",
+            "Kisi or best friend ki",
+            "Ya fir khud ki",
+          ],
+        },
+        {
+          q: "7. Gurmeet ka sabse bada secret talent kya hai?",
+          opts: [
+            "Har photo me killer pose dena 📸",
+            "Bina baat ke hasna aur hasaana 😂",
+            "Non-stop shopping aur baatein 🛍️",
+            "Sabko effortlessly impress karna 🌟",
+          ],
+        },
+        {
+          q: "8. Birthday party me DJ par pehla gana kaunsa bajega?",
+          opts: [
+            "Loud Punjabi Dance track 💃",
+            "Slow romantic melody 🎶",
+            "Viral trending reel audio 🎵",
+            "Jo bhi bajega, dance to karna hi hai! 🔥",
+          ],
+        },
+        {
+          q: "9. Agar Gurmeet ko ek din ke liye Prime Minister bana diya jaye to?",
+          opts: [
+            "Roz birthday jaisa holiday announce hoga 🎉",
+            "Shopping pe 90% discount mandatory 🛍️",
+            "Free cake and pizza for everyone 🍕",
+            "Sabko hamesha khush rehne ka order 👑",
+          ],
+        },
+        {
+          q: "10. Saal 2026 Gurmeet ke liye kaisa hone wala hai?",
+          opts: [
+            "Super duper successful & rich 💸",
+            "Full of trips and new memories ✈️",
+            "Unstoppable happiness & glowing vibe ✨",
+            "Yeh saare ke saare 100% sach hone wale hain! 💖",
+          ],
+        },
+      ];
+
+      let currentQ = 0;
+      function renderQuiz() {
+        const q = quizList[currentQ];
+        document.getElementById("quizProgress").innerText =
+          `Sawal ${currentQ + 1} of ${quizList.length}`;
+        document.getElementById("quizQuestion").innerText = q.q;
+        const optsBox = document.getElementById("quizAnswers");
+        optsBox.innerHTML = "";
+        document.getElementById("nextQBtn").style.display = "none";
+
+        q.opts.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-btn";
+          btn.innerText = opt;
+          btn.onclick = () => {
+            document
+              .querySelectorAll(".quiz-btn")
+              .forEach((b) => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            document.getElementById("nextQBtn").style.display = "inline-block";
+            confetti({ particleCount: 25, spread: 50, origin: { y: 0.7 } });
+          };
+          optsBox.appendChild(btn);
+        });
+      }
+
+      function nextQuestion() {
+        currentQ++;
+        if (currentQ < quizList.length) {
+          renderQuiz();
+        } else {
+          goToStep(4);
+        }
+      }
+
+      // --- MULTI-BURST CELEBRATION ---
+      function firePartyPopper() {
+        const end = Date.now() + 1.5 * 1000;
+        const colors = ["#ff3377", "#ffbe0b", "#70d6ff", "#ff758c"];
+
+        (function frame() {
+          confetti({
+            particleCount: 5,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0 },
+            colors: colors,
+          });
+          confetti({
+            particleCount: 5,
+            angle: 120,
+            spread: 60,
+            origin: { x: 1 },
+            colors: colors,
+          });
+
+          if (Date.now() < end) {
+            requestAnimationFrame(frame);
+          }
+        })();
+      }
+    </script>
+  </body>
+</html>
